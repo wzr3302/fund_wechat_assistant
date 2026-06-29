@@ -1,0 +1,137 @@
+{
+  "timezone": "Asia/Shanghai",
+  "data": {
+    "timeout_seconds": 6,
+    "offline": false
+  },
+  "paths": {
+    "holdings_csv": "holdings.example.csv",
+    "manual_news_json": "news.example.json",
+    "state_dir": "state",
+    "report_dir": "reports"
+  },
+  "push": {
+    "channel": "none",
+    "wecom_webhook_url": "",
+    "pushplus_token": "",
+    "serverchan_send_key": ""
+  },
+  "schedule": {
+    "noon": "11:35",
+    "tail": "14:20",
+    "night": "22:00",
+    "run_on_weekends": true
+  },
+  "risk": {
+    "default_stop_loss_pct": -8,
+    "default_take_profit_pct": 15
+  },
+  "indices": [
+    {
+      "name": "上证指数",
+      "secid": "1.000001"
+    },
+    {
+      "name": "深成指",
+      "secid": "0.399001"
+    },
+    {
+      "name": "创业板指",
+      "secid": "0.399006"
+    },
+    {
+      "name": "沪深300",
+      "secid": "1.000300"
+    }
+  ],
+  "boards": [
+    {
+      "name": "CPO",
+      "secid": "",
+      "keywords": ["CPO", "光模块", "算力"],
+      "fund_codes": ["012345"]
+    },
+    {
+      "name": "全球半导体",
+      "secid": "",
+      "keywords": ["半导体", "芯片", "英伟达", "AI"],
+      "fund_codes": []
+    },
+    {
+      "name": "港股科技",
+      "secid": "",
+      "keywords": ["港股科技", "恒生科技", "互联网"],
+      "fund_codes": ["513180"]
+    },
+    {
+      "name": "人工智能",
+      "secid": "",
+      "keywords": ["人工智能", "AI", "大模型"],
+      "fund_codes": []
+    },
+    {
+      "name": "新能源车",
+      "secid": "",
+      "keywords": ["新能源车", "锂电池", "汽车"],
+      "fund_codes": []
+    },
+    {
+      "name": "光伏",
+      "secid": "",
+      "keywords": ["光伏", "储能"],
+      "fund_codes": []
+    },
+    {
+      "name": "医药",
+      "secid": "",
+      "keywords": ["医药", "创新药"],
+      "fund_codes": []
+    },
+    {
+      "name": "白酒消费",
+      "secid": "",
+      "keywords": ["白酒", "消费"],
+      "fund_codes": ["161725"]
+    },
+    {
+      "name": "军工",
+      "secid": "",
+      "keywords": ["军工", "国防"],
+      "fund_codes": []
+    },
+    {
+      "name": "证券",
+      "secid": "",
+      "keywords": ["证券", "券商"],
+      "fund_codes": []
+    },
+    {
+      "name": "黄金",
+      "secid": "",
+      "keywords": ["黄金", "贵金属"],
+      "fund_codes": []
+    },
+    {
+      "name": "原油",
+      "secid": "",
+      "keywords": ["原油", "油气"],
+      "fund_codes": []
+    }
+  ],
+  "news_keywords": ["半导体", "CPO", "港股科技", "光伏", "新能源车", "美联储", "英伟达"],
+  "news_sources": [],
+  "us_symbols": [
+    {
+      "name": "纳斯达克",
+      "symbol": "^IXIC"
+    },
+    {
+      "name": "标普500",
+      "symbol": "^GSPC"
+    },
+    {
+      "name": "英伟达",
+      "symbol": "NVDA"
+    }
+  ]
+}

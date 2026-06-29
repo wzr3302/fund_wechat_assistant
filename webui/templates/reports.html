@@ -1,0 +1,43 @@
+﻿{% extends "base.html" %}
+{% block title %}报告列表 - 基金投研助手{% endblock %}
+{% block heading %}报告列表{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div class="card-header flex-between">
+    <span>全部报告 ({{ reports | length }})</span>
+  </div>
+  <div class="card-body" style="padding:0">
+    {% if reports %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>类型</th>
+            <th>日期</th>
+            <th>时间</th>
+            <th class="amt">大小</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td><span class="board-tag">{{ r.slot_label or r.slot }}</span></td>
+            <td>{{ r.date[:4] }}-{{ r.date[4:6] }}-{{ r.date[6:8] }}</td>
+            <td>{{ r.time[:2] }}:{{ r.time[2:] }}</td>
+            <td class="amt">{{ (r.filesize / 1024) | round(1) }} KB</td>
+            <td><a href="{{ url_for('report_view', filename=r.filename) }}" class="btn btn-sm">查看</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">暂无已生成的报告。请从总览页面生成报告。</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

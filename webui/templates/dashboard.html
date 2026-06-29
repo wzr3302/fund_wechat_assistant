@@ -1,0 +1,118 @@
+﻿{% extends "base.html" %}
+{% block title %}总览 - 基金投研助手{% endblock %}
+{% block heading %}总览{% endblock %}
+{% block topbar_actions %}
+  <span class="text-muted">{{ now().strftime("%Y-%m-%d %H:%M") if now is defined else "" }}</span>
+{% endblock %}
+
+{% block content %}
+
+{% if http_errors %}
+<div class="flash error">部分数据接口异常，显示数据可能不完整</div>
+{% endif %}
+
+<div class="summary-row">
+  <div class="stat-card">
+    <div class="label">总成本</div>
+    <div class="value neutral">{{ summary.cost | money if summary.cost is defined else "—" }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">当前估值</div>
+    <div class="value neutral">{{ summary.value | money if summary.value is defined else "—" }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">总盈亏</div>
+    <div class="value {% if summary.pnl is defined and summary.pnl >= 0 %}positive{% else %}negative{% endif %}">
+      {{ summary.pnl | money if summary.pnl is defined else "—" }}
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="label">收益率</div>
+    <div class="value {% if summary.pnl_pct is defined and summary.pnl_pct >= 0 %}positive{% else %}negative{% endif %}">
+      {{ summary.pnl_pct | pct if summary.pnl_pct is defined else "—" }}
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div>
+    <div class="card">
+      <div class="card-header flex-between">
+        <span>持仓列表 ({{ holdings | length }})</span>
+        <a href="{{ url_for('holdings_list') }}" class="btn btn-sm">查看全部</a>
+      </div>
+      <div class="card-body" style="padding:0">
+        {% if holdings %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>账户</th>
+                <th>基金名称</th>
+                <th>板块</th>
+                <th class="amt">成本</th>
+                <th class="amt">市值</th>
+                <th class="amt">盈亏</th>
+                <th class="amt">收益率</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in holdings %}
+              <tr>
+                <td>{{ item.base.account }}</td>
+                <td><strong>{{ item.base.fund_name }}</strong></td>
+                <td><span class="board-tag">{{ item.base.board or "未分类" }}</span></td>
+                <td class="amt">{{ item.base.cost_amount | money }}</td>
+                <td class="amt">{{ item.current_amount | money }}</td>
+                <td class="amt {% if item.pnl >= 0 %}positive{% else %}negative{% endif %}">
+                  {{ item.pnl | money }}
+                </td>
+                <td class="amt {% if item.pnl_pct is not none and item.pnl_pct >= 0 %}positive{% elif item.pnl_pct is not none %}negative{% endif %}">
+                  {% if item.pnl_pct is not none %}{{ (item.pnl_pct * 100) | round(2) }}%{% else %}—{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty-state">暂无持仓数据。请先在 <a href="{{ url_for('holdings_list') }}">持仓管理</a> 中添加。</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card mb-16">
+      <div class="card-header">生成报告</div>
+      <div class="run-section">
+        <div class="run-btns">
+          <a href="{{ url_for('run_report', slot='noon') }}" class="btn btn-primary" onclick="this.innerHTML='⏳ 生成中…'">🌤 午盘总结 (11:35)</a>
+          <a href="{{ url_for('run_report', slot='tail') }}" class="btn btn-primary" onclick="this.innerHTML='⏳ 生成中…'">🌇 尾盘分析 (14:20)</a>
+          <a href="{{ url_for('run_report', slot='night') }}" class="btn btn-primary" onclick="this.innerHTML='⏳ 生成中…'">🌙 收盘复盘 (22:00)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header flex-between">
+        <span>最近报告</span>
+        <a href="{{ url_for('reports_list') }}" class="btn btn-sm">全部</a>
+      </div>
+      <div class="card-body" style="padding:8px 20px">
+        {% if reports %}
+          {% for r in reports %}
+          <div class="report-item">
+            <a href="{{ url_for('report_view', filename=r.filename) }}">{{ r.slot_label or r.slot }}</a>
+            <div class="meta">{{ r.date }} {{ r.time }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="empty-state" style="padding:16px 0">暂无报告</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

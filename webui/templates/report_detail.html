@@ -1,0 +1,23 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ filename }} - 基金投研助手{% endblock %}
+{% block heading %}{{ filename }}{% endblock %}
+{% block topbar_actions %}
+  <a href="{{ url_for('reports_list') }}" class="btn btn-sm">← 报告列表</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div class="card-body report-content">
+    {{ html_content | safe }}
+  </div>
+</div>
+
+<div class="card mt-16">
+  <div class="card-header">原始 Markdown</div>
+  <div class="card-body">
+    <pre style="font-size:12px;line-height:1.5;overflow-x:auto;background:#f8fafc;padding:12px;border-radius:4px;max-height:400px;overflow-y:auto;">{{ content }}</pre>
+  </div>
+</div>
+
+{% endblock %}

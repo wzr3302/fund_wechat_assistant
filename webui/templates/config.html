@@ -1,0 +1,14 @@
+﻿{% extends "base.html" %}
+{% block title %}配置 - 基金投研助手{% endblock %}
+{% block heading %}配置{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div class="card-header">配置文件: {{ config_path }}</div>
+  <div class="card-body">
+    <pre style="font-size:12px;line-height:1.5;overflow-x:auto;background:#f8fafc;padding:16px;border-radius:4px;max-height:600px;overflow-y:auto;">{{ config_json }}</pre>
+  </div>
+</div>
+
+{% endblock %}

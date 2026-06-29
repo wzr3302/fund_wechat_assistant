@@ -1,0 +1,81 @@
+﻿{% extends "base.html" %}
+{% block title %}{% if idx is not none %}编辑持仓{% else %}添加持仓{% endif %} - 基金投研助手{% endblock %}
+{% block heading %}{% if idx is not none %}编辑持仓{% else %}添加持仓{% endif %}{% endblock %}
+{% block topbar_actions %}
+  <a href="{{ url_for('holdings_list') }}" class="btn btn-sm">← 返回</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card form-card">
+  <div class="card-body">
+    <form method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label>基金代码 *</label>
+          <input type="text" name="fund_code" value="{{ holding.fund_code if holding else "" }}" required placeholder="如 161725" maxlength="6">
+        </div>
+        <div class="form-group">
+          <label>基金名称 *</label>
+          <input type="text" name="fund_name" value="{{ holding.fund_name if holding else "" }}" required placeholder="如 招商中证白酒指数">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>账户</label>
+          <input type="text" name="account" value="{{ holding.account if holding else "" }}" placeholder="默认账户">
+        </div>
+        <div class="form-group">
+          <label>板块</label>
+          <input type="text" name="board" value="{{ holding.board if holding else "" }}" list="board-list" placeholder="未分类">
+          <datalist id="board-list">
+            {% for b in boards %}
+            <option value="{{ b }}">
+            {% endfor %}
+          </datalist>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>份额</label>
+          <input type="number" step="0.01" name="shares" value="{{ holding.shares if holding else "" }}" placeholder="如 10000">
+        </div>
+        <div class="form-group">
+          <label>成本金额</label>
+          <input type="number" step="0.01" name="cost_amount" value="{{ holding.cost_amount if holding else "0" }}" placeholder="0">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>成本净值</label>
+          <input type="number" step="0.0001" name="cost_nav" value="{{ holding.cost_nav if holding else "" }}" placeholder="如 1.2000">
+        </div>
+        <div class="form-group">
+          <label>当前净值</label>
+          <input type="number" step="0.0001" name="current_nav" value="{{ holding.current_nav if holding else "" }}" placeholder="如 1.2600">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>止损比例 (%)</label>
+          <input type="number" step="0.1" name="stop_loss_pct" value="{{ holding.stop_loss_pct if holding else "" }}" placeholder="如 -8">
+        </div>
+        <div class="form-group">
+          <label>止盈比例 (%)</label>
+          <input type="number" step="0.1" name="take_profit_pct" value="{{ holding.take_profit_pct if holding else "" }}" placeholder="如 15">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:20px">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <a href="{{ url_for('holdings_list') }}" class="btn">取消</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

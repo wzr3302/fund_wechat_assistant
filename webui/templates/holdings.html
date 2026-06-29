@@ -1,0 +1,63 @@
+﻿{% extends "base.html" %}
+{% block title %}持仓管理 - 基金投研助手{% endblock %}
+{% block heading %}持仓管理{% endblock %}
+{% block topbar_actions %}
+  <a href="{{ url_for('holdings_add') }}" class="btn btn-success btn-sm">+ 添加持仓</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div class="card-body" style="padding:0">
+    {% if rows %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>账户</th>
+            <th>基金代码</th>
+            <th>基金名称</th>
+            <th>板块</th>
+            <th class="amt">份额</th>
+            <th class="amt">成本金额</th>
+            <th class="amt">成本净值</th>
+            <th class="amt">当前净值</th>
+            <th class="amt">止损</th>
+            <th class="amt">止盈</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.get("account") or "默认账户" }}</td>
+            <td><code>{{ row.get("fund_code") }}</code></td>
+            <td><strong>{{ row.get("fund_name") or row.get("fund_code") }}</strong></td>
+            <td><span class="board-tag">{{ row.get("board") or "未分类" }}</span></td>
+            <td class="amt">{{ row.get("shares") or "—" }}</td>
+            <td class="amt">{{ row.get("cost_amount") or "0" }}</td>
+            <td class="amt">{{ row.get("cost_nav") or "—" }}</td>
+            <td class="amt">{{ row.get("current_nav") or "—" }}</td>
+            <td class="amt">{{ row.get("stop_loss_pct") or "—" }}</td>
+            <td class="amt">{{ row.get("take_profit_pct") or "—" }}</td>
+            <td>
+              <div class="btn-group">
+                <a href="{{ url_for('holdings_edit', idx=loop.index0) }}" class="btn btn-sm">编辑</a>
+                <a href="{{ url_for('holdings_delete', idx=loop.index0) }}" class="btn btn-sm btn-danger" onclick="return confirm('确定删除 {{ row.get("fund_name") or row.get("fund_code") }} ？')">删除</a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p>暂无持仓数据。</p>
+      <p class="mt-16"><a href="{{ url_for('holdings_add') }}" class="btn btn-success">+ 添加第一条持仓</a></p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
